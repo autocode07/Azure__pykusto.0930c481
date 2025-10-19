@@ -275,11 +275,12 @@ class Functions:
         return expr.floor(round_to)
 
     @staticmethod
-    def format_datetime(expr: DatetimeExpression, format_string: StringType) -> StringExpression:
+    def format_datetime(expr: DatetimeExpression, format_string: StringType
+        ) ->StringExpression:
         """
         https://docs.microsoft.com/en-us/azure/data-explorer/kusto/query/format-datetimefunction
         """
-        return expr.format_datetime(format_string)
+        return StringExpression(KQL(f'format_datetime({to_kql(expr)}, {to_kql(format_string)})'))
 
     @staticmethod
     def format_timespan(expr: TimespanType, format_string: StringType) -> StringExpression:
