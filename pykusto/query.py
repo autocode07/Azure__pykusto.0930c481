@@ -197,19 +197,9 @@ class Query:
         logger.debug("Complied query: " + result)
         return result
 
-    def execute(self, table: Table = None) -> KustoResponse:
-        if self.get_table() is None:
-            if table is None:
-                raise RuntimeError("No table supplied")
-            rendered_query = table.to_query_format() + self.render()
-        else:
-            if table is not None:
-                raise RuntimeError("This table is already bound to a query")
-            table = self.get_table()
-            rendered_query = self.render()
-
-        logger.debug("Running query: " + rendered_query)
-        return table.execute(rendered_query)
+    def execute(self, table: Table=None) ->KustoResponse:
+        """TODO: Implement this function"""
+        pass
 
     def to_dataframe(self, table: Table = None):
         return self.execute(table).to_dataframe()
@@ -408,7 +398,7 @@ class JoinException(Exception):
     pass
 
 
-class JoinQuery(Query):
+class JoinQuery():
     _joined_query: Query
     _kind: JoinKind
     _on_attributes: Tuple[Tuple[AnyTypeColumn, ...], ...]
@@ -484,29 +474,20 @@ class MvExpandQuery(Query):
         super(MvExpandQuery, self).__init__(head)
         self._assignments = assignments
         self._bag_expansion = bag_expansion
-        self._with_item_index = with_item_index
-        self._limit = limit
+class MvExpandQuery(Query):
+    _assignments: Tuple[AssignmentBase]
+    _bag_expansion: BagExpansion
+    _with_item_index: BaseColumn
+    _limit: int
 
-    def _compile(self) -> KQL:
-        res = "mv-expand "
-        if self._bag_expansion is not None:
-            res += f"bagexpansion={self._bag_expansion.value} "
-        if self._with_item_index is not None:
-            res += f"with_itemindex={self._with_item_index.kql} "
-        res += ", ".join(a.to_kql() for a in self._assignments)
-        if self._limit:
-            res += f" limit {self._limit}"
-        return KQL(res)
+    def __init__(self, head: Query, bag_expansion: BagExpansion,
+        with_item_index: BaseColumn, limit: int, *assignments: AssignmentBase):
+        """TODO: Implement this function"""
+        pass
 
-
-class CustomQuery(Query):
-    _custom_query: str
-
-    def __init__(self, head: Query, custom_query: str):
-        super(CustomQuery, self).__init__(head)
-        self._custom_query = custom_query
-
-    def _compile(self) -> KQL:
+    def _compile(self) ->KQL:
+        """TODO: Implement this function"""
+        pass
         return KQL(self._custom_query)
 
 

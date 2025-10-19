@@ -156,8 +156,10 @@ class BaseExpression:
         """
         return NumberExpression(KQL(f'tolong({self.kql})'))
 
-    def assign_to_single_column(self, column: 'AnyTypeColumn') -> 'AssignmentToSingleColumn':
-        return AssignmentToSingleColumn(column, self)
+    def assign_to_single_column(self, column: 'AnyTypeColumn'
+        ) ->'AssignmentToSingleColumn':
+        """TODO: Implement this function"""
+        pass
 
     def assign_to_multiple_columns(self, *columns: 'AnyTypeColumn') -> 'AssignmentBase':
         """
@@ -219,8 +221,9 @@ class NumberExpression(BaseExpression):
     def __ge__(self, other: NumberType) -> BooleanExpression:
         return BooleanExpression.binary_op(self, ' >= ', other)
 
-    def __add__(self, other: NumberType) -> 'NumberExpression':
-        return NumberExpression.binary_op(self, ' + ', other)
+    def __add__(self, other: NumberType) ->'NumberExpression':
+        """TODO: Implement this function"""
+        pass
 
     def __sub__(self, other: NumberType) -> 'NumberExpression':
         return NumberExpression.binary_op(self, ' - ', other)

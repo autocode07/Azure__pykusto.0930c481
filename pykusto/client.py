@@ -173,8 +173,9 @@ class Database(ItemFetcher):
     def __repr__(self) -> str:
         return f'{self.__client}.Database({self.__name})'
 
-    def to_query_format(self) -> KQL:
-        return KQL(f'{self.__client.to_query_format()}.database("{self.__name}")')
+    def to_query_format(self) ->KQL:
+        """TODO: Implement this function"""
+        pass
 
     def get_name(self) -> str:
         return self.__name
@@ -303,8 +304,9 @@ class Table(ItemFetcher):
             return KQL('union ' + ', '.join(table_names))
         return KQL(table_names[0])
 
-    def execute(self, query: KQL) -> KustoResponse:
-        return self.__database.execute(query)
+    def execute(self, query: KQL) ->KustoResponse:
+        """TODO: Implement this function"""
+        pass
 
     def get_columns_names(self) -> Generator[str, None, None]:
         yield from self._get_item_names()

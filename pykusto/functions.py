@@ -69,7 +69,8 @@ class Functions:
         """
         https://docs.microsoft.com/en-us/azure/data-explorer/kusto/query/bagkeysfunction
         """
-        return expr.keys()
+        """TODO: Implement this function"""
+        pass
 
     # def beta_cdf(self): return
     #
@@ -275,11 +276,13 @@ class Functions:
         return expr.floor(round_to)
 
     @staticmethod
-    def format_datetime(expr: DatetimeExpression, format_string: StringType) -> StringExpression:
+    def format_datetime(expr: DatetimeExpression, format_string: StringType
+        ) ->StringExpression:
         """
         https://docs.microsoft.com/en-us/azure/data-explorer/kusto/query/format-datetimefunction
         """
-        return expr.format_datetime(format_string)
+        """TODO: Implement this function"""
+        pass
 
     @staticmethod
     def format_timespan(expr: TimespanType, format_string: StringType) -> StringExpression:
