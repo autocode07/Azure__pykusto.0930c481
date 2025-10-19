@@ -599,7 +599,8 @@ class TimespanExpression(BaseExpression):
         """
         https://docs.microsoft.com/en-us/azure/data-explorer/kusto/query/agofunction
         """
-        return DatetimeExpression(KQL(f'ago({to_kql(self)})'))
+        """TODO: Implement this function"""
+        pass
 
     def bin(self, round_to: TimespanType) -> 'BaseExpression':
         """
