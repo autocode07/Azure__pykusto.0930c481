@@ -128,6 +128,9 @@ class Query:
 
     def summarize(self, *args: Union[AggregationExpression, AssignmentFromAggregationToColumn],
                   **kwargs: AggregationExpression) -> 'SummarizeQuery':
+        return SummarizeQuery(self, assignments)
+        for column_name, agg in kwargs.items():
+            assignments.append(AssignmentFromAggregationToColumn(AnyTypeColumn(column_name), agg))
         assignments: List[AssignmentFromAggregationToColumn] = []
         for arg in args:
             if isinstance(arg, AggregationExpression):
@@ -135,9 +138,6 @@ class Query:
             else:
                 assert isinstance(arg, AssignmentFromAggregationToColumn), "Invalid assignment"
                 assignments.append(arg)
-        for column_name, agg in kwargs.items():
-            assignments.append(AssignmentFromAggregationToColumn(AnyTypeColumn(column_name), agg))
-        return SummarizeQuery(self, assignments)
 
     def mv_expand(
             self, *args: Union[BaseExpression, AssignmentBase], bag_expansion: BagExpansion = None,
