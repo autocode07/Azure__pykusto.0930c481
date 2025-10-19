@@ -88,21 +88,6 @@ class BaseExpression:
         # The pattern for the search expression must be a constant string.
         return BooleanExpression(KQL(f'{self.kql} has {to_kql(exp)}'))
 
-    @staticmethod
-    def base_binary_op(
-            left: ExpressionType, operator: str, right: ExpressionType, result_type: Optional[KustoType]
-    ) -> 'BaseExpression':
-        registrar = plain_expression
-        fallback = AnyExpression
-        if isinstance(left, AggregationExpression) or isinstance(right, AggregationExpression):
-            registrar = aggregation_expression
-            fallback = AnyAggregationExpression
-        return_type = fallback if result_type is None else registrar.registry[result_type]
-        return return_type(KQL(f'{_subexpr_to_kql(left)}{operator}{_subexpr_to_kql(right)}'))
-
-    def __eq__(self, other: ExpressionType) -> 'BooleanExpression':
-        return BooleanExpression.binary_op(self, ' == ', other)
-
     def __ne__(self, other: ExpressionType) -> 'BooleanExpression':
         return BooleanExpression.binary_op(self, ' != ', other)
 
@@ -150,30 +135,16 @@ class BaseExpression:
         """
         return NumberExpression(KQL(f'toint({self.kql})'))
 
-    def to_long(self) -> 'NumberExpression':
-        """
-        https://docs.microsoft.com/en-us/azure/data-explorer/kusto/query/tolongfunction
-        """
-        return NumberExpression(KQL(f'tolong({self.kql})'))
-
-    def assign_to_single_column(self, column: 'AnyTypeColumn') -> 'AssignmentToSingleColumn':
-        return AssignmentToSingleColumn(column, self)
+    def assign_to_single_column(self, column: 'AnyTypeColumn'
+        ) ->'AssignmentToSingleColumn':
+        """TODO: Implement this function"""
+        pass
 
     def assign_to_multiple_columns(self, *columns: 'AnyTypeColumn') -> 'AssignmentBase':
         """
         This method exists for the sole purpose of providing an informative error message.
         """
         raise ValueError("Only arrays can be assigned to multiple columns")
-
-    def assign_to(self, *columns: 'AnyTypeColumn') -> 'AssignmentBase':
-        if len(columns) == 0:
-            # Unspecified column name
-            return AssignmentBase(None, self)
-        if len(columns) == 1:
-            return self.assign_to_single_column(columns[0])
-        return self.assign_to_multiple_columns(*columns)
-
-
 @plain_expression(KustoType.BOOL)
 class BooleanExpression(BaseExpression):
     @staticmethod
