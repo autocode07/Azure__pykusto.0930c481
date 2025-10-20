@@ -69,7 +69,7 @@ class Functions:
         """
         https://docs.microsoft.com/en-us/azure/data-explorer/kusto/query/bagkeysfunction
         """
-        return expr.keys()
+        return ArrayExpression(KQL(f'bag_keys({to_kql(expr)})'))
 
     # def beta_cdf(self): return
     #
